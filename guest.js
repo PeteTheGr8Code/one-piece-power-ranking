@@ -5,19 +5,19 @@ const count=()=>session?.selectedIds.length||0;
 function save(){if(session){E.touch(session);writeStore(GUEST_KEY,session);}try{sessionStorage.setItem(GUEST_KEY+'.view',view);}catch{}}
 function show(next){view=next;save();render();window.scrollTo(0,0);}
 function home(){show('home');}
-function render(){app().replaceChildren();if(view==='home')welcome();else if(view==='select')selection();else if(view==='matchup')matchup();else if(view==='edit')editor();else if(view==='submitted')confirmed();}
+function render(){app().replaceChildren();if(view==='home')welcome();else if(view==='tiers')tierBoard();else if(view==='select')selection();else if(view==='matchup')matchup();else if(view==='edit'){if([2,3].includes(session.version))tierReview();else editor();}else if(view==='submitted')confirmed();}
 function intro(kicker,title,description){const p=el('section',null,'stack');p.append(el('div',kicker,'eyebrow'),el('h1',title),el('p',description,'muted'));return p;}
 function welcome(){
   const box=el('section',null,'welcome stack');
   box.append(el('div','✦ GRAND LINE ARCHIVES','eyebrow'),el('h1','ONE PIECE DAY 2026 — POWER RANKING'),el('div',null,'rule'),
-    el('p','Rank the 30 strongest One Piece characters according to your personal opinion. Compare two characters at a time to build your numbered Top 30.'),
-    el('p','Who is stronger overall? Consider overall strength across the story. Specific matchup advantages can differ.','muted'));
+    el('p','Shortlist contenders in S–F and leave the rest unranked. You can shortlist more than 30. Matchups will determine your final Top 30.'),
+    el('p','Who is stronger overall? Every shortlisted character, including F, can compete for the Top 30.','muted'));
   const form=el('form',null,'stack'),label=el('label','Guest name'),input=el('input');input.required=true;input.maxLength=80;input.placeholder='Your name';input.value=session?.guestName||'';label.append(input);form.append(label);
   const actions=el('div',null,'row'),start=el('button','Start New Ranking','primary');start.type='submit';actions.append(start);
   if(session)actions.append(button('Resume Previous Ranking',()=>show(session.phase)));
   actions.append(button('Import Session',()=>fileInput.click()));form.append(actions);
   form.onsubmit=ev=>{ev.preventDefault();if(session&&session.phase!=='submitted'&&!confirm('Replace your unfinished ranking with a new one?'))return;
-    const now=new Date().toISOString();session={version:1,sessionId:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),guestName:input.value.trim()||'Guest',selectedIds:pool.map(c=>c.id),phase:'select',createdAt:now,updatedAt:now};query='';filter='all';show('select');};
+    session=E.tierDraft(input.value,pool);query='';filter='all';show('tiers');};
   box.append(form);app().append(box);
 }
 function fileInputFactory(){
@@ -31,6 +31,7 @@ function fileInputFactory(){
   document.body.append(f);return f;
 }
 function validateBackup(s){
+  if([2,3].includes(s?.version)){E.validateSession(s,pool);return;}
   if(s?.phase==='select'){
     if(s.version!==1||typeof s.sessionId!=='string'||typeof s.guestName!=='string'||typeof s.createdAt!=='string'||typeof s.updatedAt!=='string')throw Error('Invalid selection draft.');
     E.validateSelection(s.selectedIds,pool);
@@ -63,21 +64,23 @@ function selection(){
   panel.append(stats,actions,el('div',null,'rule'));const nav=el('div',null,'row');nav.append(start,button('Export Session',exportBackup),homeButton());panel.append(nav);
   app().append(panel,grid);update();
 }
-function decide(id){if(view!=='matchup')return;E.choose(session,id);show(session.phase);}
-function undo(){if(!session?.history?.length)return;E.undo(session);show('matchup');}
+function decide(id){if(view!=='matchup')return;if([2,3].includes(session.version))E.chooseTier(session,id);else E.choose(session,id);show(session.phase);}
+function undo(){if(!session?.history?.length)return;if([2,3].includes(session.version))E.undoTier(session);else E.undo(session);show('matchup');}
+function currentMatch(){return session.version===2?E.replayTiers(session.sortTiers,session.history):E.replay(session.order,session.history);}
 function matchup(){
-  const state=E.replay(session.order,session.history),max=E.maxComparisons(count());
+  const state=currentMatch(),max=session.version===2?E.RANK_TIERS.reduce((n,t)=>n+E.maxComparisons(session.sortTiers[t].length),0):E.maxComparisons(count());
   if(!state.matchup)return;
   const top=el('section',null,'panel stack');top.append(el('div','02 · COMPARISONS','eyebrow'),el('div',session.guestName+' · '+count()+' candidates','muted'));
   const meter=el('div',null,'meter'),progress=el('progress');progress.max=max;progress.value=session.history.length;
   meter.append(el('small','Estimated progress · '+session.history.length+' / '+max+' maximum comparisons'),progress);top.append(meter);app().append(top);
-  const heading=el('div',null,'center space');heading.append(el('h1','WHO IS STRONGER OVERALL?'),el('p','Choose the character with greater overall strength.','muted'));app().append(heading);
+  const heading=el('div',null,'center space');heading.append(el('h1','WHO IS STRONGER OVERALL?'),el('p',state.tier?'Tier '+state.tier+' · Choose the stronger character within this tier.':'Choose the character with greater overall strength.','muted'));app().append(heading);
   const match=el('div',null,'match space');
   function fighter(id,side){const c=byId.get(id),card=el('article',null,'fighter');const art=portrait(c);art.onclick=()=>decide(id);
     const actions=el('div',null,'row');actions.append(button('Choose '+side,()=>decide(id),'primary'),button('Wiki ↗',()=>wiki(c)));
     card.append(art,el('h2',c.name),actions);card.onclick=ev=>{if(!ev.target.closest('button'))decide(id);};art.onclick=null;return card;}
   match.append(fighter(state.matchup[0],'Left'),el('div','VS','vs'),fighter(state.matchup[1],'Right'));app().append(match);
   const actions=el('div',null,'row space');actions.append(button('Undo Last Matchup (Z)',undo),button('Pause Ranking',home),button('Export Session',exportBackup),homeButton());
+  if([2,3].includes(session.version))actions.append(button('Edit Tier Board',returnToTiers));
   actions.firstChild.disabled=!session.history.length;app().append(actions,el('p','Keyboard · ← / A for left · → / D for right · Z to undo','muted'));
 }
 function candidateSelect(excluded){
@@ -132,7 +135,7 @@ function confirmed(){
 }
 document.addEventListener('keydown',ev=>{
   if(view!=='matchup'||ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName))return;
-  const key=ev.key.toLowerCase(),m=E.replay(session.order,session.history).matchup;
+  const key=ev.key.toLowerCase(),m=currentMatch().matchup;
   if(['arrowleft','a','arrowright','d','z'].includes(key)){ev.preventDefault();if(key==='z'){if(session.history.length)undo();}else decide(m[['arrowleft','a'].includes(key)?0:1]);}
 });
 let fileInput;

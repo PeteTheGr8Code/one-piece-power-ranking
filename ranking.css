@@ -15,3 +15,14 @@ button,input,select{font:inherit;color:var(--text);border:1px solid #42688e;bord
 .print-sheet{display:none}
 .rankrow.silver .ranknum{color:#d2e0ed}.rankrow.bronze .ranknum{color:#e5a878}
 @media print{body:has(.print-sheet) main{display:none}.print-sheet{display:block;color:black}.print-sheet .rankrow{margin:4px 0;grid-template-columns:45px 45px 1fr auto}.print-sheet .portrait{height:45px}}
+.tier-toolbar{top:4px;gap:8px}.tier-toolbar input{max-width:360px}
+.tier-board{display:grid;gap:10px}.tier-lane{margin:0;display:grid;grid-template-columns:90px minmax(0,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b2038;min-height:72px}
+.tier-label{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 3px;background:var(--tier-color,#40566c);color:#101c29}
+.tier-label strong{font-size:30px;line-height:1}.tier-label small{color:inherit;font-size:11px;font-weight:750}
+.tier-S{--tier-color:#ffd363}.tier-A{--tier-color:#ff9374}.tier-B{--tier-color:#f4af67}.tier-C{--tier-color:#c5cf77}.tier-D{--tier-color:#83caa3}.tier-E{--tier-color:#7db7e6}.tier-F{--tier-color:#b4a2d6}.tier-unranked{--tier-color:#8296aa}
+.tier-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;padding:8px;align-content:start}
+.tier-empty{color:var(--muted);font-size:13px;grid-column:1/-1;align-self:center;padding:10px}
+.tier-card{display:grid;gap:5px;align-content:start;min-width:0;padding:5px;border:1px solid #395b7c;background:#102943;border-radius:9px;cursor:grab}
+.tier-card .portrait{height:100px}.tier-card strong{font-size:12px;line-height:1.25;overflow-wrap:anywhere}.tier-card select{width:100%;font-size:11px;padding:5px 2px;cursor:pointer}
+.tier-lane.drag-over{outline:3px solid var(--gold);outline-offset:1px}
+@media(max-width:650px){.tier-lane{grid-template-columns:52px minmax(0,1fr)}.tier-label strong{font-size:22px}.tier-label small{font-size:9px}.tier-cards{grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:5px;padding:5px}.tier-card .portrait{height:78px}.tier-card strong{font-size:11px}.tier-toolbar{position:static}}

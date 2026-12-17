@@ -26,9 +26,9 @@ function results(){
   if(!submissions.length){app().append(el('p','Import at least one guest ranking to see standings.','muted space'));return;}
   const section=el('section',null,'panel stack space');section.append(el('h2','Community standings'),el('p','Unranked characters receive zero points. Standard deviation uses the population of guests who ranked each character.','muted'));
   const wrap=el('div',null,'tablewrap'),table=el('table'),head=el('thead'),hr=el('tr');
-  for(const t of ['Rank','Character','Points','Top 30','First','Top 3','Top 10','Avg rank','Best','Worst','Std dev','Contributions'])hr.append(el('th',t));
+  for(const t of ['Rank','Character','Points','Top 30','Honorable','First','Top 3','Top 10','Avg rank','Best','Worst','Std dev','Contributions'])hr.append(el('th',t));
   head.append(hr);table.append(head);const body=el('tbody');
-  rows.forEach(r=>{const tr=el('tr');for(const v of ['#'+r.rank,r.name,r.totalPoints,r.appearances,r.firstPlaceVotes,r.top3,r.top10,stat(r.averageRank),r.highestRank??'—',r.lowestRank??'—',stat(r.standardDeviation)])tr.append(el('td',String(v)));
+  rows.forEach(r=>{const tr=el('tr');for(const v of ['#'+r.rank,r.name,r.totalPoints,r.appearances,r.honorableMentions,r.firstPlaceVotes,r.top3,r.top10,stat(r.averageRank),r.highestRank??'—',r.lowestRank??'—',stat(r.standardDeviation)])tr.append(el('td',String(v)));
     const td=el('td'),details=el('details');details.append(el('summary',r.contributions.length+' guests'));
     if(!r.contributions.length)details.append(el('p','No votes'));
     r.contributions.forEach(c=>details.append(el('p',c.guestName+' · '+(c.rank===null?'Unranked':'#'+c.rank)+' · '+c.points+' pts')));td.append(details);tr.append(td);body.append(tr);
