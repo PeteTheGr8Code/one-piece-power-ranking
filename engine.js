@@ -1,0 +1,144 @@
+/* Pure ranking and results logic. Shared by the browser and Node tests. */
+(function(root,factory){
+  const api=factory();
+  if(typeof module==='object'&&module.exports)module.exports=api;
+  else root.PowerRanking=api;
+})(globalThis,function(){
+  'use strict';
+  const LIMIT=30;
+  const assert=(ok,message)=>{if(!ok)throw Error(message);};
+  const unique=a=>new Set(a).size===a.length;
+  const maxComparisons=n=>n<=1?0:n*Math.ceil(Math.log2(n))-2**Math.ceil(Math.log2(n))+1;
+  function shuffle(ids,random=Math.random){
+    const out=[...ids];
+    for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}
+    return out;
+  }
+  function* mergeSort(ids){
+    if(ids.length<=1)return [...ids];
+    const mid=Math.floor(ids.length/2);
+    const left=yield* mergeSort(ids.slice(0,mid));
+    const right=yield* mergeSort(ids.slice(mid));
+    let i=0,j=0;
+    const merged=[];
+    while(i<left.length&&j<right.length&&merged.length<LIMIT){
+      const winner=yield [left[i],right[j]];
+      if(winner===left[i])merged.push(left[i++]);
+      else if(winner===right[j])merged.push(right[j++]);
+      else throw Error('Invalid comparison decision.');
+    }
+    return merged.concat(left.slice(i),right.slice(j)).slice(0,LIMIT);
+  }
+  function replay(order,history){
+    assert(Array.isArray(order)&&unique(order)&&Array.isArray(history),'Invalid sort data.');
+    const iterator=mergeSort(order);
+    let step=iterator.next();
+    for(const winner of history){
+      assert(!step.done&&step.value.includes(winner),'History does not match this matchup.');
+      step=iterator.next(winner);
+    }
+    return {matchup:step.done?null:step.value,ranking:step.done?step.value:null,completed:history.length};
+  }
+  function validateSelection(ids,pool){
+    const known=new Set(pool.map(c=>c.id));
+    assert(Array.isArray(ids)&&unique(ids)&&ids.every(id=>known.has(id)),'Unknown or duplicate characters.');
+  }
+  function createSession(name,ids,pool,options={}){
+    validateSelection(ids,pool);
+    assert(ids.length>=LIMIT,'Select at least 30 characters.');
+    const now=options.now||new Date().toISOString();
+    return {version:1,sessionId:options.id||globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),
+      guestName:String(name||'').trim()||'Guest',selectedIds:[...ids],order:shuffle(ids,options.random),
+      history:[],phase:'matchup',createdAt:now,updatedAt:now,ranking:null,algorithmRanking:null};
+  }
+  function validateSession(s,pool){
+    assert(s&&s.version===1&&typeof s.sessionId==='string'&&s.sessionId.length>0&&typeof s.guestName==='string','Invalid session format.');
+    validateSelection(s.selectedIds,pool);
+    validateSelection(s.order,pool);
+    assert(s.selectedIds.length>=LIMIT&&s.order.length===s.selectedIds.length&&s.order.every(id=>s.selectedIds.includes(id)),'Invalid session selection.');
+    const state=replay(s.order,s.history);
+    assert(['matchup','edit','submitted'].includes(s.phase),'Invalid session phase.');
+    if(s.phase!=='matchup'){
+      assert(state.ranking&&JSON.stringify(s.algorithmRanking)===JSON.stringify(state.ranking),'Invalid algorithm ranking.');
+      validateSelection(s.ranking,pool);
+      assert(s.ranking.length<=LIMIT&&(s.phase!=='submitted'||s.ranking.length===LIMIT),'Invalid edited ranking.');
+    }else assert(!state.ranking,'Completed session must be in edit mode.');
+    assert(typeof s.createdAt==='string'&&typeof s.updatedAt==='string','Invalid timestamps.');
+    return s;
+  }
+  function choose(s,winner){
+    const state=replay(s.order,s.history);
+    assert(s.phase==='matchup'&&state.matchup?.includes(winner),'Invalid choice.');
+    s.history.push(winner);
+    const next=replay(s.order,s.history);
+    if(next.ranking){s.algorithmRanking=[...next.ranking];s.ranking=[...next.ranking];s.phase='edit';}
+    touch(s);return s;
+  }
+  function undo(s){
+    assert(s.history.length,'No comparison to undo.');
+    s.history.pop();s.phase='matchup';s.ranking=null;s.algorithmRanking=null;touch(s);return s;
+  }
+  function touch(s){s.updatedAt=new Date().toISOString();}
+  function move(s,from,to){
+    assert(s.phase==='edit'&&Number.isInteger(from)&&Number.isInteger(to)&&from>=0&&to>=0&&from<s.ranking.length&&to<s.ranking.length,'Invalid rank.');
+    const [id]=s.ranking.splice(from,1);s.ranking.splice(to,0,id);touch(s);
+  }
+  function remove(s,index){
+    assert(s.phase==='edit'&&Number.isInteger(index)&&index>=0&&index<s.ranking.length,'Invalid rank.');
+    s.ranking.splice(index,1);touch(s);
+  }
+  function insert(s,id,index,pool){
+    validateSelection([id],pool);
+    assert(s.phase==='edit'&&s.ranking.length<LIMIT&&!s.ranking.includes(id)&&Number.isInteger(index)&&index>=0&&index<=s.ranking.length,'Invalid insertion.');
+    s.ranking.splice(index,0,id);touch(s);
+  }
+  function replace(s,index,id,pool){
+    validateSelection([id],pool);
+    assert(s.phase==='edit'&&Number.isInteger(index)&&index>=0&&index<s.ranking.length&&!s.ranking.includes(id),'Invalid replacement.');
+    s.ranking[index]=id;touch(s);
+  }
+  function restore(s){assert(s.algorithmRanking,'No algorithm ranking.');s.ranking=[...s.algorithmRanking];s.phase='edit';touch(s);}
+  function submission(s,pool,at=new Date().toISOString()){
+    validateSelection(s.ranking,pool);
+    assert(s.ranking.length===LIMIT,'Exactly 30 unique characters are required.');
+    const byId=new Map(pool.map(c=>[c.id,c]));
+    return {version:1,event:'One Piece Day 2026',game:'Power Ranking',guestName:s.guestName,sessionId:s.sessionId,
+      availableCharacters:pool.length,selectedCharacters:s.selectedIds.length,matchupsCompleted:s.history.length,submittedAt:at,
+      ranking:s.ranking.map((id,i)=>{const {name,key,image}=byId.get(id);return {rank:i+1,id,name,key,image,points:LIMIT-i};})};
+  }
+  function validateSubmission(s,pool){
+    assert(s&&s.version===1&&s.event==='One Piece Day 2026'&&s.game==='Power Ranking'&&typeof s.sessionId==='string'&&s.sessionId.trim()&&typeof s.guestName==='string'&&s.guestName.trim(),'Invalid submission header.');
+    assert(Array.isArray(s.ranking)&&s.ranking.length===LIMIT,'A submission must have 30 entries.');
+    validateSelection(s.ranking.map(r=>r.id),pool);
+    assert(s.ranking.every((r,i)=>r.rank===i+1&&r.points===LIMIT-i),'Invalid ranks or points.');
+    return s;
+  }
+  function aggregate(submissions,pool){
+    const seen=new Set();
+    const rows=pool.map(c=>({id:c.id,name:c.name,key:c.key,image:c.image,totalPoints:0,appearances:0,firstPlaceVotes:0,top3:0,top10:0,averageRank:null,highestRank:null,lowestRank:null,standardDeviation:null,contributions:[]}));
+    const byId=new Map(rows.map(r=>[r.id,r]));
+    for(const s of submissions){
+      validateSubmission(s,pool);assert(!seen.has(s.sessionId),'Duplicate session ID.');seen.add(s.sessionId);
+      for(const entry of s.ranking){
+        const r=byId.get(entry.id);
+        r.totalPoints+=entry.points;r.appearances++;r.firstPlaceVotes+=Number(entry.rank===1);
+        r.top3+=Number(entry.rank<=3);r.top10+=Number(entry.rank<=10);
+        r.contributions.push({sessionId:s.sessionId,guestName:s.guestName,rank:entry.rank,points:entry.points});
+      }
+    }
+    for(const r of rows){
+      if(r.appearances){
+        const ranks=r.contributions.map(c=>c.rank);
+        r.averageRank=ranks.reduce((a,b)=>a+b,0)/ranks.length;
+        r.highestRank=Math.min(...ranks);r.lowestRank=Math.max(...ranks);
+        r.standardDeviation=Math.sqrt(ranks.reduce((a,b)=>a+(b-r.averageRank)**2,0)/ranks.length);
+      }
+      const ranked=new Set(r.contributions.map(c=>c.sessionId));
+      for(const s of submissions)if(!ranked.has(s.sessionId))r.contributions.push({sessionId:s.sessionId,guestName:s.guestName,rank:null,points:0});
+    }
+    return rows.sort((a,b)=>b.totalPoints-a.totalPoints||b.firstPlaceVotes-a.firstPlaceVotes||b.top3-a.top3||b.top10-a.top10||b.appearances-a.appearances||a.name.localeCompare(b.name,'en')||a.id.localeCompare(b.id))
+      .map((r,i)=>({...r,rank:i+1}));
+  }
+  const safeName=name=>String(name).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'_').replace(/^_+|_+$/g,'').slice(0,80)||'Guest';
+  return {LIMIT,maxComparisons,shuffle,replay,validateSelection,createSession,validateSession,choose,undo,move,remove,insert,replace,restore,submission,validateSubmission,aggregate,safeName,touch};
+});

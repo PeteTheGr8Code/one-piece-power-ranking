@@ -1,0 +1,634 @@
+[
+  {
+    "id": "f287633c-0c25-45cf-bbab-c7520504849c",
+    "name": "Aramaki",
+    "key": "Aramaki",
+    "image": "images/Aramaki.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "803bd16e-26aa-4c26-b907-8cfd716a9a16",
+    "name": "Avalo Pizarro",
+    "key": "Avalo_Pizarro",
+    "image": "images/Avalo_Pizarro.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "dfa39309-9ed9-4b1a-b739-65f3134d38c9",
+    "name": "Bartholomew Kuma",
+    "key": "Bartholomew_Kuma",
+    "image": "images/Bartholomew_Kuma.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "84179ff4-2b23-4faa-96bd-d3bbb0b90880",
+    "name": "Benn Beckman",
+    "key": "Benn_Beckman",
+    "image": "images/Benn_Beckman.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "abc09974-91df-49b6-b056-9d1e59297d94",
+    "name": "Boa Hancock",
+    "key": "Boa_Hancock",
+    "image": "images/Boa_Hancock.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "986111af-7590-4c96-aae3-5a2014f0cadc",
+    "name": "Borsalino",
+    "key": "Borsalino",
+    "image": "images/Borsalino.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "b27faad0-1f98-4493-b420-45ff98a151a5",
+    "name": "Buggy",
+    "key": "Buggy",
+    "image": "images/Buggy.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "1838ee04-f987-4f4b-b7bf-48e48fe55118",
+    "name": "Catarina Devon",
+    "key": "Catarina_Devon",
+    "image": "images/Catarina_Devon.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "86e1c42f-cf96-45d3-82fe-f1b0231adeee",
+    "name": "Charlotte Cracker",
+    "key": "Charlotte_Cracker",
+    "image": "images/Charlotte_Cracker.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "e7461381-f3bc-4d85-9585-990a82b927bc",
+    "name": "Charlotte Katakuri",
+    "key": "Charlotte_Katakuri",
+    "image": "images/Charlotte_Katakuri.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "84ea09d9-6e55-408d-81f7-f5901c86510c",
+    "name": "Charlotte Linlin",
+    "key": "Charlotte_Linlin",
+    "image": "images/Charlotte_Linlin.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "128e75bd-9be4-47bd-b8b7-47fe1ed52e50",
+    "name": "Charlotte Perospero",
+    "key": "Charlotte_Perospero",
+    "image": "images/Charlotte_Perospero.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "33cbf20e-f5b1-4680-a817-97edab1a4580",
+    "name": "Charlotte Smoothie",
+    "key": "Charlotte_Smoothie",
+    "image": "images/Charlotte_Smoothie.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "40d5626b-ae8d-4ce3-92b6-46e2d72a20a2",
+    "name": "Crocodile",
+    "key": "Crocodile",
+    "image": "images/Crocodile.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "5294eb73-77ce-4876-b982-808e764007ac",
+    "name": "Doc Q",
+    "key": "Doc_Q",
+    "image": "images/Doc_Q.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "76328c3f-7cb8-4ecf-9682-6b16e9c43535",
+    "name": "Donquixote Doflamingo",
+    "key": "Donquixote_Doflamingo",
+    "image": "images/Donquixote_Doflamingo.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "d83161be-b332-4f69-984e-5f5635dde6a8",
+    "name": "Dracule Mihawk",
+    "key": "Dracule_Mihawk",
+    "image": "images/Dracule_Mihawk.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "dd32a6d8-d00e-49af-ba8b-3790fe6209b0",
+    "name": "Edward Weevil",
+    "key": "Edward_Weevil",
+    "image": "images/Edward_Weevil.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "89b605f7-77f6-40e9-8633-38583f70576a",
+    "name": "Emporio Ivankov",
+    "key": "Emporio_Ivankov",
+    "image": "images/Emporio_Ivankov.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "2cb6530f-bdb0-4889-bb2a-b7cfa57c3f14",
+    "name": "Enel",
+    "key": "Enel",
+    "image": "images/Enel.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "e15a7bbc-1148-4157-b678-772b6f158cd5",
+    "name": "Ethanbaron V. Nusjuro",
+    "key": "Ethanbaron_V_Nusjuro",
+    "image": "images/Ethanbaron_V_Nusjuro.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "38e2ed23-1c1d-4e49-a0ed-04ffa9cb57c2",
+    "name": "Eustass Kid",
+    "key": "Eustass_Kid",
+    "image": "images/Eustass_Kid.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "4a8f87c6-0f4c-4ddd-91b7-de7ce2dc7ad7",
+    "name": "Imu",
+    "key": "Imu",
+    "image": "images/Imu.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "8ecd7843-2fa5-4854-b5de-7a88705bdda7",
+    "name": "Inuarashi",
+    "key": "Inuarashi",
+    "image": "images/Inuarashi.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "8db6ffbe-357d-4dcf-99e6-59d8b7319e75",
+    "name": "Issho",
+    "key": "Issho",
+    "image": "images/Issho.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "deb96982-ffc9-441e-8d12-b98a207aabda",
+    "name": "Jack",
+    "key": "Jack",
+    "image": "images/Jack.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "a8aedbb1-c61c-41b3-b587-5d29d3cb3932",
+    "name": "Jesus Burgess",
+    "key": "Jesus_Burgess",
+    "image": "images/Jesus_Burgess.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "08f896e9-9e4a-40d6-a366-25aea1cd5575",
+    "name": "Jewelry Bonney",
+    "key": "Jewelry_Bonney",
+    "image": "images/Jewelry_Bonney.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "569599c1-91f6-4512-9521-7680efaa6c1c",
+    "name": "Jinbe",
+    "key": "Jinbe",
+    "image": "images/Jinbe.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "4ccaa175-f056-4909-8093-b5be4d3576a6",
+    "name": "Jozu",
+    "key": "Jozu",
+    "image": "images/Jozu.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "d6bd3dbe-778a-415c-8887-c3afb1db8f4a",
+    "name": "Kaido",
+    "key": "Kaido",
+    "image": "images/Kaido.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "c8faa470-de08-4c6e-b2fe-f37f09692165",
+    "name": "Karasu",
+    "key": "Karasu",
+    "image": "images/Karasu.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "a86ec37a-94d6-4a00-8795-ba277de333ab",
+    "name": "King",
+    "key": "King",
+    "image": "images/King.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "16598850-bfd5-4439-8a10-58bf81525167",
+    "name": "Koby",
+    "key": "Koby",
+    "image": "images/Koby.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "597f3536-2985-4994-8d85-15c8087a3363",
+    "name": "Kong",
+    "key": "Kong",
+    "image": "images/Kong.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "f6d11316-7ed3-4050-9f86-58a9d5e324b2",
+    "name": "Kouzuki Momonosuke",
+    "key": "Kouzuki_Momonosuke",
+    "image": "images/Kouzuki_Momonosuke.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "fae1e22f-ca82-4c31-94eb-a2f5a598972d",
+    "name": "Kuzan",
+    "key": "Kuzan",
+    "image": "images/Kuzan.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "f0d4dce9-8abc-4152-82b4-e1a90ec4782c",
+    "name": "Laffitte",
+    "key": "Laffitte",
+    "image": "images/Laffitte.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "456509c8-1adb-478c-8287-6e0be9ead641",
+    "name": "Loki",
+    "key": "Loki",
+    "image": "images/Loki.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "1f249f75-3542-4e4f-8917-465bc508d1d7",
+    "name": "Lucky Roux",
+    "key": "Lucky_Roux",
+    "image": "images/Lucky_Roux.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "65ef4307-d8d5-4966-ac32-67c3fbe9e06d",
+    "name": "Magellan",
+    "key": "Magellan",
+    "image": "images/Magellan.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "190d9fd4-c743-4ad3-a418-d8109dba6d38",
+    "name": "Marco",
+    "key": "Marco",
+    "image": "images/Marco.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "478a2ba5-14d1-4db4-952a-11bb441b11f2",
+    "name": "Marshall D. Teach",
+    "key": "Marshall_D_Teach",
+    "image": "images/Marshall_D_Teach.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "de3cd119-ca9e-469e-beff-dae577612272",
+    "name": "Monkey D. Dragon",
+    "key": "Monkey_D_Dragon",
+    "image": "images/Monkey_D_Dragon.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "57a4f4cf-95c7-4f3b-b3fe-02b3455c2164",
+    "name": "Monkey D. Garp",
+    "key": "Monkey_D_Garp",
+    "image": "images/Monkey_D_Garp.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "7cc1d5ca-fb8c-46d4-b521-521fc7b28b3c",
+    "name": "Monkey D. Luffy",
+    "key": "Monkey_D_Luffy",
+    "image": "images/Monkey_D_Luffy.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "066d5cf7-9f7d-42c1-9f1a-fbab7525ba14",
+    "name": "Nekomamushi",
+    "key": "Nekomamushi",
+    "image": "images/Nekomamushi.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "845137f4-c5ef-4aa6-8b20-8c9c2e0898c3",
+    "name": "Queen",
+    "key": "Queen",
+    "image": "images/Queen.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "85460cd8-1295-4322-9e33-f1684c0c8922",
+    "name": "Rob Lucci",
+    "key": "Rob_Lucci",
+    "image": "images/Rob_Lucci.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "faf3b05c-f6e6-402f-85bc-f1a707be8e8d",
+    "name": "Roronoa Zoro",
+    "key": "Roronoa_Zoro",
+    "image": "images/Roronoa_Zoro.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "5ed92e49-c25a-4b92-ba00-ee6a2d9f6b86",
+    "name": "S-Bear",
+    "key": "S-Bear",
+    "image": "images/S-Bear.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "d21116ba-3fe5-4005-84dd-1dd05f708c57",
+    "name": "S-Flamingo",
+    "key": "S-Flamingo",
+    "image": "images/S-Flamingo.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "5713f2b1-9795-4073-baac-76f50cf729b5",
+    "name": "S-Hawk",
+    "key": "S-Hawk",
+    "image": "images/S-Hawk.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "57292f74-9092-4b0a-b55c-399adedbea00",
+    "name": "S-Shark",
+    "key": "S-Shark",
+    "image": "images/S-Shark.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "3f1847b2-37aa-44a5-bf17-a95561410146",
+    "name": "S-Snake",
+    "key": "S-Snake",
+    "image": "images/S-Snake.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "dfd9fc71-e76f-4a9e-830a-5d08eaf9f2da",
+    "name": "S-Wani",
+    "key": "S-Wani",
+    "image": "images/S-Wani.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "521f683e-d2a6-4868-8df8-74a92b73c41c",
+    "name": "Sabo",
+    "key": "Sabo",
+    "image": "images/Sabo.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "16f5e267-4576-4365-9f82-8a2a7f7a56e2",
+    "name": "Saint Figarland Garling",
+    "key": "Saint_Figarland_Garling",
+    "image": "images/Saint_Figarland_Garling.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "c5cd29c1-fad0-4fd7-a32f-1dfddf86f23a",
+    "name": "Saint Figarland Shamrock",
+    "key": "Saint_Figarland_Shamrock",
+    "image": "images/Saint_Figarland_Shamrock.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "1e2ed2da-2eb1-4645-98e5-e6b417ee8f2e",
+    "name": "Saint Manmayer Gunko",
+    "key": "Saint_Manmayer_Gunko",
+    "image": "images/Saint_Manmayer_Gunko.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "46cdda29-d58c-43bf-a17a-09f700aee916",
+    "name": "Saint Marcus Mars",
+    "key": "Saint_Marcus_Mars",
+    "image": "images/Saint_Marcus_Mars.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "9e9f12cd-cf49-4960-aa77-8780b50f790f",
+    "name": "Saint Rimoshifu Killingham",
+    "key": "Saint_Rimoshifu_Killingham",
+    "image": "images/Saint_Rimoshifu_Killingham.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "89480411-0398-4fff-b5aa-5acf58e782ca",
+    "name": "Saint Shepherd Sommers",
+    "key": "Saint_Shepherd_Sommers",
+    "image": "images/Saint_Shepherd_Sommers.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "5b83e2a7-7d32-451c-9f34-64e1252809ae",
+    "name": "Sakazuki",
+    "key": "Sakazuki",
+    "image": "images/Sakazuki.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "f1334198-fce8-4708-bf10-5167b646716f",
+    "name": "Sanji",
+    "key": "Sanji",
+    "image": "images/Sanji.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "dca8fa19-c1cf-43da-936d-4323a0adf1bd",
+    "name": "Sanjuan Wolf",
+    "key": "Sanjuan_Wolf",
+    "image": "images/Sanjuan_Wolf.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "a37bd26b-3946-44b5-8e8a-31100ab1f06e",
+    "name": "Scopper Gaban",
+    "key": "Scopper_Gaban",
+    "image": "images/Scopper_Gaban.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "477921d6-2152-4439-9789-b2417bbeafcd",
+    "name": "Sengoku",
+    "key": "Sengoku",
+    "image": "images/Sengoku.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "87f24734-b6fc-44de-9b04-a3c2eb1b4d6a",
+    "name": "Shanks",
+    "key": "Shanks",
+    "image": "images/Shanks.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "eb68e164-193c-4a1a-8ec7-6b93c3cf4b8f",
+    "name": "Shepherd Ju Peter",
+    "key": "Shepherd_Ju_Peter",
+    "image": "images/Shepherd_Ju_Peter.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "cac1861c-c64a-4822-a3b2-95fb5b7b20eb",
+    "name": "Shiryu",
+    "key": "Shiryu",
+    "image": "images/Shiryu.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "e184aea8-52f9-4636-a656-c2d8c50df520",
+    "name": "Silvers Rayleigh",
+    "key": "Silvers_Rayleigh",
+    "image": "images/Silvers_Rayleigh.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "e7d9338c-ab61-4d3c-b9c9-c96728d85a41",
+    "name": "Topman Warcury",
+    "key": "Topman_Warcury",
+    "image": "images/Topman_Warcury.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "d97d1d19-0873-4c48-8014-2a4578344895",
+    "name": "Trafalgar D. Water Law",
+    "key": "Trafalgar_D_Water_Law",
+    "image": "images/Trafalgar_D_Water_Law.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "a3f079ce-8538-4cd6-92ad-c4b1374d1808",
+    "name": "Van Augur",
+    "key": "Van_Augur",
+    "image": "images/Van_Augur.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "a3013b62-3d1f-4b72-aa8d-3a1c7b390cb0",
+    "name": "Vasco Shot",
+    "key": "Vasco_Shot",
+    "image": "images/Vasco_Shot.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "7f0108cf-5c92-431e-8e05-c3f13fc06cdd",
+    "name": "Vista",
+    "key": "Vista",
+    "image": "images/Vista.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "ca275aa6-40e5-47e0-9c47-d75a8a2ab48a",
+    "name": "Yamato",
+    "key": "Yamato",
+    "image": "images/Yamato.webp",
+    "hasImage": true,
+    "canon": true
+  },
+  {
+    "id": "e01d7393-487a-44a1-be7c-568ab72ed34c",
+    "name": "Yasopp",
+    "key": "Yasopp",
+    "image": "images/Yasopp.webp",
+    "hasImage": true,
+    "canon": true
+  }
+]
