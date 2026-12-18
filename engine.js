@@ -84,11 +84,11 @@
   }
   function undoTier(s){
     assert([2,3].includes(s.version)&&s.history.length,'No comparison to undo.');
-    s.history.pop();s.phase='matchup';s.ranking=null;s.algorithmRanking=null;touch(s);
+    s.history.pop();s.phase='matchup';s.ranking=null;s.algorithmRanking=null;s.manual=false;touch(s);
   }
   function backToTiers(s){
     assert([2,3].includes(s.version),'Invalid tier session.');
-    s.version=3;s.phase='tiers';s.sortTiers=null;s.order=null;s.selectedIds=[];s.history=[];s.ranking=null;s.algorithmRanking=null;touch(s);
+    s.version=3;s.phase='tiers';s.sortTiers=null;s.order=null;s.selectedIds=[];s.history=[];s.ranking=null;s.algorithmRanking=null;s.manual=false;touch(s);
   }
   function validateTierSession(s,pool){
     if(s?.version===3){
@@ -104,7 +104,7 @@
       else{
         assert(state.ranking&&JSON.stringify(s.algorithmRanking)===JSON.stringify(state.ranking),'Invalid shortlist result.');
         validateSelection(s.ranking,pool);
-        assert(s.ranking.length===LIMIT&&s.ranking.every(id=>shortlist.includes(id)),'Invalid final ranking.');
+        assert(s.ranking.length<=LIMIT&&(s.phase!=='submitted'||s.ranking.length===LIMIT),'Invalid final ranking.');
       }
       return s;
     }
@@ -119,9 +119,13 @@
     else{
       assert(state.ranking&&JSON.stringify(s.algorithmRanking)===JSON.stringify(state.ranking),'Invalid tier result.');
       validateSelection(s.ranking,pool);
-      assert(s.ranking.length===LIMIT&&RANK_TIERS.flatMap(t=>s.tiers[t]).every(id=>s.ranking.includes(id)),'Invalid final ranking.');
-      const tierIndex=id=>RANK_TIERS.findIndex(t=>s.tiers[t].includes(id));
-      assert(s.ranking.every((id,i)=>i===0||tierIndex(s.ranking[i-1])<=tierIndex(id)),'Ranking crosses tier boundaries.');
+      if(s.manual){
+        assert(s.ranking.length<=LIMIT&&(s.phase!=='submitted'||s.ranking.length===LIMIT),'Invalid edited ranking.');
+      }else{
+        assert(s.ranking.length===LIMIT&&RANK_TIERS.flatMap(t=>s.tiers[t]).every(id=>s.ranking.includes(id)),'Invalid final ranking.');
+        const tierIndex=id=>RANK_TIERS.findIndex(t=>s.tiers[t].includes(id));
+        assert(s.ranking.every((id,i)=>i===0||tierIndex(s.ranking[i-1])<=tierIndex(id)),'Ranking crosses tier boundaries.');
+      }
     }
     return s;
   }
@@ -199,31 +203,33 @@
   function touch(s){s.updatedAt=new Date().toISOString();}
   function move(s,from,to){
     assert(s.phase==='edit'&&Number.isInteger(from)&&Number.isInteger(to)&&from>=0&&to>=0&&from<s.ranking.length&&to<s.ranking.length,'Invalid rank.');
-    const [id]=s.ranking.splice(from,1);s.ranking.splice(to,0,id);touch(s);
+    const [id]=s.ranking.splice(from,1);s.ranking.splice(to,0,id);s.manual=true;touch(s);
   }
   function remove(s,index){
     assert(s.phase==='edit'&&Number.isInteger(index)&&index>=0&&index<s.ranking.length,'Invalid rank.');
-    s.ranking.splice(index,1);touch(s);
+    s.ranking.splice(index,1);s.manual=true;touch(s);
   }
   function insert(s,id,index,pool){
     validateSelection([id],pool);
     assert(s.phase==='edit'&&s.ranking.length<LIMIT&&!s.ranking.includes(id)&&Number.isInteger(index)&&index>=0&&index<=s.ranking.length,'Invalid insertion.');
-    s.ranking.splice(index,0,id);touch(s);
+    s.ranking.splice(index,0,id);s.manual=true;touch(s);
   }
   function replace(s,index,id,pool){
     validateSelection([id],pool);
     assert(s.phase==='edit'&&Number.isInteger(index)&&index>=0&&index<s.ranking.length&&!s.ranking.includes(id),'Invalid replacement.');
-    s.ranking[index]=id;touch(s);
+    s.ranking[index]=id;s.manual=true;touch(s);
   }
-  function restore(s){assert(s.algorithmRanking,'No algorithm ranking.');s.ranking=[...s.algorithmRanking];s.phase='edit';touch(s);}
+  function restore(s){assert(s.algorithmRanking,'No algorithm ranking.');s.ranking=[...s.algorithmRanking];s.phase='edit';s.manual=false;touch(s);}
   function submission(s,pool,at=new Date().toISOString()){
     validateSelection(s.ranking,pool);
     assert(s.ranking.length===LIMIT,'Exactly 30 unique characters are required.');
     const byId=new Map(pool.map(c=>[c.id,c]));
-    return {version:[2,3].includes(s.version)?s.version:1,event:'One Piece Day 2026',game:'Power Ranking',guestName:s.guestName,sessionId:s.sessionId,
+    const editedTier=s.version===2&&s.manual;
+    return {version:editedTier?3:[2,3].includes(s.version)?s.version:1,event:'One Piece Day 2026',game:'Power Ranking',guestName:s.guestName,sessionId:s.sessionId,
       availableCharacters:pool.length,selectedCharacters:s.selectedIds.length,matchupsCompleted:s.history.length,submittedAt:at,
-      ...(s.version===2?{tiers:s.tiers,honorableMentions:[...s.tiers.F]}:{}),
+      ...(s.version===2&&!editedTier?{tiers:s.tiers,honorableMentions:[...s.tiers.F]}:{}),
       ...(s.version===3?{tiers:s.tiers,honorableMentions:s.selectedIds.filter(id=>!s.ranking.includes(id))}:{}),
+      ...(editedTier?{tiers:s.tiers,honorableMentions:SHORTLIST_TIERS.flatMap(t=>s.tiers[t]).filter(id=>!s.ranking.includes(id))}:{}),
       ranking:s.ranking.map((id,i)=>{const {name,key,image}=byId.get(id);return {rank:i+1,id,name,key,image,points:LIMIT-i};})};
   }
   function validateSubmission(s,pool){
@@ -241,7 +247,7 @@
     if(s.version===3){
       validateTiers(s.tiers,pool,false);
       const shortlist=SHORTLIST_TIERS.flatMap(t=>s.tiers[t]);
-      assert(shortlist.length>=LIMIT&&s.ranking.every(r=>shortlist.includes(r.id)),'Ranking contains a character outside the shortlist.');
+      assert(shortlist.length>=LIMIT,'Invalid shortlist.');
       const expected=shortlist.filter(id=>!s.ranking.some(r=>r.id===id));
       validateSelection(s.honorableMentions,pool);
       assert(s.honorableMentions.length===expected.length&&s.honorableMentions.every(id=>expected.includes(id)),'Invalid honorable mentions.');

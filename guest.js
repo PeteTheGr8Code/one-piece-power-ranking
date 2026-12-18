@@ -5,7 +5,7 @@ const count=()=>session?.selectedIds.length||0;
 function save(){if(session){E.touch(session);writeStore(GUEST_KEY,session);}try{sessionStorage.setItem(GUEST_KEY+'.view',view);}catch{}}
 function show(next){view=next;save();render();window.scrollTo(0,0);}
 function home(){show('home');}
-function render(){app().replaceChildren();if(view==='home')welcome();else if(view==='tiers')tierBoard();else if(view==='select')selection();else if(view==='matchup')matchup();else if(view==='edit'){if([2,3].includes(session.version))tierReview();else editor();}else if(view==='submitted')confirmed();}
+function render(){app().replaceChildren();if(view==='home')welcome();else if(view==='tiers')tierBoard();else if(view==='select')selection();else if(view==='matchup')matchup();else if(view==='edit')editor();else if(view==='submitted')confirmed();}
 function intro(kicker,title,description){const p=el('section',null,'stack');p.append(el('div',kicker,'eyebrow'),el('h1',title),el('p',description,'muted'));return p;}
 function welcome(){
   const box=el('section',null,'welcome stack');
@@ -96,6 +96,7 @@ function editor(){
   const submit=button('Submit & Download JSON',()=>{const out=E.submission(session,pool);session.phase='submitted';session.submittedAt=out.submittedAt;download(out,'PowerRanking_'+E.safeName(session.guestName)+'.json');show('submitted');},'primary');
   submit.disabled=session.ranking.length!==30;
   tools.append(el('strong',session.ranking.length+' / 30 ranked'),submit,button('Copy Ranking as Text',copyRanking),button('Print',printRanking),button('Restore Algorithm Ranking',()=>{if(confirm('Discard manual adjustments?'))editAction(()=>E.restore(session));}),button('Undo Last Matchup',()=>{if(confirm('Return to the last comparison? Manual edits will be discarded.'))undo();}),homeButton());
+  if([2,3].includes(session.version))tools.append(button('Edit Tier Board',returnToTiers));
   app().append(tools);
   const list=el('div',null,'stack');
   session.ranking.forEach((id,i)=>{
@@ -108,11 +109,12 @@ function editor(){
     const replacement=candidateSelect(session.ranking);
     controls.append(up,down,ranks,button('Remove',()=>editAction(()=>E.remove(session,i))),replacement,button('Replace',()=>{if(!replacement.value)throw Error('Choose a replacement first.');editAction(()=>E.replace(session,i,replacement.value,pool));}));
     row.append(controls);row.ondragstart=ev=>{ev.dataTransfer.setData('text/plain',String(i));ev.dataTransfer.effectAllowed='move';};
-    row.ondragover=ev=>ev.preventDefault();row.ondrop=ev=>{ev.preventDefault();const from=Number(ev.dataTransfer.getData('text/plain'));if(Number.isInteger(from))editAction(()=>E.move(session,from,i));};list.append(row);
+    row.ondragover=ev=>ev.preventDefault();row.ondrop=ev=>{ev.preventDefault();const raw=ev.dataTransfer.getData('text/plain');const from=Number(raw);if(raw!==''&&Number.isInteger(from))editAction(()=>E.move(session,from,i));};list.append(row);
   });
   app().append(list);
   if(session.ranking.length<30){const add=el('div',null,'panel row space'),select=candidateSelect(session.ranking);
     add.append(el('span','Add an unranked character'),select,button('Add to end',()=>{if(!select.value)throw Error('Choose a character first.');editAction(()=>E.insert(session,select.value,session.ranking.length,pool));},'primary'));app().append(add);}
+  if([2,3].includes(session.version))appendHonorableMentions();
 }
 async function copyRanking(){
   const text=session.ranking.map((id,i)=>'#'+String(i+1).padStart(2,'0')+'  '+byId.get(id).name+' — '+(30-i)+' points').join('\n');

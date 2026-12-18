@@ -47,21 +47,9 @@ function returnToTiers(){
   if(!confirm('Return to the tier board? Your matchup decisions will be cleared.'))return;
   E.backToTiers(session);show('tiers');
 }
-function tierReview(){
-  app().append(intro('03 · PERSONAL TOP 30','Review your ranking',session.version===3?'Your matchups determined the final Top 30 across the shortlist.':'Your matchups have ordered the characters within each tier.'));
-  const tools=el('div',null,'row space toolbar');
-  tools.append(button('Submit & Download JSON',()=>{const out=E.submission(session,pool);session.phase='submitted';session.submittedAt=out.submittedAt;download(out,'PowerRanking_'+E.safeName(session.guestName)+'.json');show('submitted');},'primary'),
-    button('Copy Ranking as Text',copyRanking),button('Print',printRanking),button('Edit Tier Board',returnToTiers),homeButton());
-  if(session.history.length)tools.append(button('Undo Last Matchup',()=>{E.undoTier(session);show('matchup');}));
-  app().append(tools);
-  const list=el('div',null,'stack');
-  session.ranking.forEach((id,i)=>{
-    const c=byId.get(id),tier=E.SHORTLIST_TIERS.find(t=>session.tiers[t].includes(id));
-    const row=el('article',null,'rankrow '+(['gold','silver','bronze'][i]||(i<10?'elite':'')));
-    row.append(el('span','#'+String(i+1).padStart(2,'0'),'ranknum'),portrait(c),el('strong',c.name+' · '+tier),el('span',(30-i)+' pts','points'));list.append(row);
-  });
-  app().append(list,el('h2','F · Honorable mentions','space'));
-  const mentions=session.version===3?session.selectedIds.filter(id=>!session.ranking.includes(id)):session.tiers.F;
+function appendHonorableMentions(){
+  app().append(el('h2','Honorable mentions','space'));
+  const mentions=E.SHORTLIST_TIERS.flatMap(t=>session.tiers[t]).filter(id=>!session.ranking.includes(id));
   if(!mentions.length)app().append(el('p','No honorable mentions.','muted'));
   else{const list=el('div',null,'cards space');for(const id of mentions){const c=byId.get(id),card=el('article',null,'tier-card');card.append(portrait(c),el('strong',c.name));list.append(card);}app().append(list);}
 }
